@@ -36,5 +36,6 @@ Tables: `results/tables/Genomic_Analysis/neighbourhood_*.csv`, `reference_protei
 
 - The April "degradation gene" features mostly measure lineage and genome size, which fits the genomic model's R² of 0.000.
 - For the malathion growth comparison, Mal2 should not be treated as a replicate clone of the others. The real near-clone set is Mal1, 3, 4, 5, 6, 7, 8, possibly as two subgroups.
+- The existing plates cannot test the near-clone question either way. The variance analysis (TECAN pipeline PR 9) found that on the 2022 plates the malathion isolates grow only weakly in glucose medium, every difference between them sits inside day-to-day noise, and only MAL3 and MAL7 were repeated across dates. A near-clone comparison therefore needs new plates (all seven near-clones plus Mal2, same plate, at least three dates), not only the missing assemblies.
 - No gene-to-growth claim is made here. With 15 strains in about three lineages, there is not enough independent data.
 - Finding real degradation loci needs the assemblies, an annotation (Bakta or Prokka), and a search against curated enzyme sets rather than whole-genome protein lists. See `paper/data_request_for_lab.md`.
