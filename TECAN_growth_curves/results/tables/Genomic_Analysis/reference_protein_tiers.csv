@@ -1,0 +1,76 @@
+reference,family_label,tier,what_it_is,length_aa,strains_hit,max_pident,strains_hit_as_orthologue
+PQM27397.1,nitrilase,characterised,nitrilase (neonicotinoids),285,29,75.0,0
+TFF53494.1,other,characterised,nitrile hydratase (neonicotinoids),298,27,100.0,7
+XXQ42250.1,pyrethroid_hydrolase,characterised,cypermethrin hydrolase (pyrethroids),286,11,36.29,0
+pdb|8ZXG|A,opd_mpd,characterised,paraoxonase (organophosphates),316,6,48.71,0
+pdb|3A4J|A,opd_mpd,characterised,phosphotriesterase (organophosphates),329,5,32.407,0
+pdb|3A3X|A,opd_mpd,characterised,phosphotriesterase (organophosphates),329,5,31.79,0
+pdb|3A3W|A,opd_mpd,characterised,phosphotriesterase (organophosphates),329,5,31.79,0
+sp|P0A433.1|OPD_SPHSA,opd_mpd,characterised,OPD phosphotriesterase (organophosphates),365,4,32.188,0
+WP_015063462.1,carboxylesterase,characterised,OPH organophosphate hydrolase (organophosphates),365,4,32.188,0
+pdb|1P9E|B,opd_mpd,characterised,MPH methyl parathion hydrolase (organophosphates),331,4,54.915,0
+pdb|1P9E|A,opd_mpd,characterised,MPH methyl parathion hydrolase (organophosphates),331,4,54.915,0
+OCC21814.1,opd_mpd,characterised,phosphotriesterase (organophosphates),323,4,41.925,0
+ODP27570.1,pyrethroid_hydrolase,characterised,pyrethroid hydrolase (pyrethroids),573,4,38.272,0
+sp|Q6XBH1.1|GPDQ_KLEAE,carboxylesterase,characterised,GpdQ phosphodiesterase (promiscuous on organophosphates),274,3,90.511,2
+PYD02464.1,opd_mpd,characterised,aryldialkylphosphatase (organophosphates),323,1,32.13,0
+OCC22257.1,opd_mpd,characterised,aryldialkylphosphatase (organophosphates),349,1,43.953,0
+PQM29507.1,nitrilase,characterised,nitrilase (neonicotinoids),376,0,,0
+sp|C0LA90.1|PYRHY_SPHWJ,pyrethroid_hydrolase,characterised,PytH pyrethroid hydrolase (pyrethroids),280,0,,0
+sp|Q52NW7.1|PYRHY_KLESP,pyrethroid_hydrolase,characterised,EstP pyrethroid hydrolase (pyrethroids),637,0,,0
+RRJ18786.1,carboxylesterase,superfamily,amidohydrolase [Rheinheimera mesophila],260,30,50.588,0
+WEF25640.1,pyrethroid_hydrolase,superfamily,serine hydrolase [Paracoccus qomolangmaensis],556,30,40.268,0
+UQX47894.1,carboxylesterase,superfamily,carbon-nitrogen family hydrolase [Bacillus velezensis],259,29,57.068,0
+TFF50418.1,carboxylesterase,superfamily,amidohydrolase [Pseudomonas putida],263,28,100.0,18
+TFF53969.1,carboxylesterase,superfamily,amidohydrolase [Pseudomonas putida],290,24,100.0,7
+WEF24897.1,pyrethroid_hydrolase,superfamily,alpha/beta hydrolase [Paracoccus qomolangmaensis],202,19,39.572,0
+QIR83838.1,carboxylesterase,superfamily,carbon-nitrogen hydrolase family protein [Paracoccus sp. AK26],285,18,51.22,0
+UQX47445.1,carboxylesterase,superfamily,bifunctional GNAT family N-acetyltransferase/carbon-nitrogen hydrolase family protein [Bacillus vele,512,16,81.532,6
+WEF22886.1,pyrethroid_hydrolase,superfamily,alpha/beta hydrolase [Paracoccus qomolangmaensis],246,7,30.723,0
+UPK63173.1,carboxylesterase,superfamily,carboxylesterase/lipase family protein [Rhodococcus pyridinivorans],508,6,46.138,0
+QXF81282.1,carboxylesterase,superfamily,carboxylesterase/lipase family protein [Rhodococcus pyridinivorans],508,6,45.929,0
+QXF13303.1,carboxylesterase,superfamily,carboxylesterase family protein [Sphingopyxis terrae subsp. terrae],546,6,42.071,0
+QXF13297.1,carboxylesterase,superfamily,carboxylesterase family protein [Sphingopyxis terrae subsp. terrae],534,6,50.235,0
+QXF12825.1,carboxylesterase,superfamily,carboxylesterase/lipase family protein [Sphingopyxis terrae subsp. terrae],515,6,39.823,0
+AVA15237.1,carboxylesterase,superfamily,carboxylesterase [Sphingopyxis sp. MG],544,6,38.841,0
+UPK63685.1,carboxylesterase,superfamily,carboxylesterase/lipase family protein [Rhodococcus pyridinivorans],512,5,42.4,0
+QXF80816.1,carboxylesterase,superfamily,carboxylesterase/lipase family protein [Rhodococcus pyridinivorans],512,5,42.4,0
+WEF23470.1,pyrethroid_hydrolase,superfamily,alpha/beta fold hydrolase [Paracoccus qomolangmaensis],257,5,38.462,0
+GLZ93990.1,carboxylesterase,superfamily,MBL fold metallo-hydrolase [Klebsiella variicola],278,4,53.091,0
+BFF67854.1,carboxylesterase,superfamily,MBL fold metallo-hydrolase [Afipia dichlorophenoxyacetatis],292,4,47.826,0
+BFF67615.1,carboxylesterase,superfamily,MBL fold metallo-hydrolase [Afipia dichlorophenoxyacetatis],318,4,33.564,0
+WEF25765.1,pyrethroid_hydrolase,superfamily,alpha/beta hydrolase [Paracoccus qomolangmaensis],317,4,33.861,0
+WP_343944626.1,carboxylesterase,superfamily,amidohydrolase family protein [Pseudonocardia zijingensis],649,3,40.411,0
+BFF65979.1,carboxylesterase,superfamily,MBL fold metallo-hydrolase [Afipia dichlorophenoxyacetatis],329,3,33.929,0
+BFF64845.1,carboxylesterase,superfamily,MBL fold metallo-hydrolase [Afipia dichlorophenoxyacetatis],316,3,32.765,0
+QDC40051.1,carboxylesterase,superfamily,carboxylesterase/lipase family protein [Sphingobium fuliginis ATCC 27551],554,2,33.735,0
+BFF67252.1,carboxylesterase,superfamily,MBL fold metallo-hydrolase [Afipia dichlorophenoxyacetatis],325,1,33.333,0
+WEF23968.1,pyrethroid_hydrolase,superfamily,alpha/beta hydrolase [Paracoccus qomolangmaensis],263,1,34.634,0
+WEF26037.1,pyrethroid_hydrolase,superfamily,serine hydrolase [Paracoccus qomolangmaensis],110,0,,0
+WEF25514.1,pyrethroid_hydrolase,superfamily,alpha/beta hydrolase [Paracoccus qomolangmaensis],359,0,,0
+WEF24565.1,pyrethroid_hydrolase,superfamily,alpha/beta fold hydrolase [Paracoccus qomolangmaensis],355,0,,0
+WEF25676.1,pyrethroid_hydrolase,unrelated,aminoacyl-tRNA hydrolase [Paracoccus qomolangmaensis],234,30,49.359,0
+WEF25638.1,pyrethroid_hydrolase,unrelated,heavy metal translocating P-type ATPase [Paracoccus qomolangmaensis],731,30,42.484,0
+AZR40669.1,other,unrelated,xanthine dehydrogenase [Marinobacter salarius],519,28,46.628,0
+WEF25996.1,pyrethroid_hydrolase,unrelated,hydroxyisourate hydrolase [Paracoccus qomolangmaensis],117,25,52.137,0
+WEF25732.1,pyrethroid_hydrolase,unrelated,phosphoglycolate phosphatase [Paracoccus qomolangmaensis],225,24,38.605,0
+sp|Q8Y678.1|STP1_LISMO,pyrethroid_hydrolase,unrelated,RecName: Full=Serine/threonine phosphatase stp,252,17,56.432,0
+PQM29039.1,other,unrelated,hypothetical protein CVO77_11630 [Sphingopyxis lindanitolerans],664,13,36.22,0
+WP_477626582.1,other,unrelated,FixH family protein [Peribacillus sp. P4_B1],237,6,90.717,2
+WP_477589237.1,other,unrelated,FixH family protein [Peribacillus sp. P4_D6],237,6,99.578,2
+WP_477532479.1,other,unrelated,MULTISPECIES: FixH family protein [unclassified Paenisporosarcina],139,6,35.833,0
+WEF26003.1,pyrethroid_hydrolase,unrelated,glycoside hydrolase family 25 protein [Paracoccus qomolangmaensis],252,6,36.916,0
+WEF24911.1,pyrethroid_hydrolase,unrelated,VOC family protein [Paracoccus qomolangmaensis],507,6,55.882,0
+QDC40419.1,other,unrelated,hypothetical protein FIL70_25135 (plasmid) [Sphingobium fuliginis ATCC 27551],486,4,31.828,0
+WP_477741816.1,other,unrelated,"FixH family protein, partial [Priestia sp. P5_B4]",115,4,98.261,4
+WP_477585730.1,other,unrelated,FixH family protein [Paenisporosarcina sp. P4_E4_2],256,4,40.952,0
+WEF25605.1,pyrethroid_hydrolase,unrelated,PHB depolymerase family esterase [Paracoccus qomolangmaensis],341,4,39.194,0
+WP_477547102.1,other,unrelated,MULTISPECIES: FixH family protein [unclassified Paenisporosarcina],256,3,36.09,0
+WP_477546684.1,other,unrelated,MULTISPECIES: FixH family protein [unclassified Paenisporosarcina],248,2,37.41,0
+WEF23879.1,pyrethroid_hydrolase,unrelated,dienelactone hydrolase family protein [Paracoccus qomolangmaensis],216,2,34.211,0
+WP_477536632.1,other,unrelated,FixH family protein [Paenisporosarcina sp. P5_A11],255,1,34.328,0
+WEF24259.1,pyrethroid_hydrolase,unrelated,P1 family peptidase [Paracoccus qomolangmaensis],329,1,52.756,0
+WP_477579388.1,other,unrelated,FixH family protein [Paenibacillus sp. 01T431],163,0,,0
+WP_477549457.1,other,unrelated,FixH family protein [Paenibacillus sp. 01T47],163,0,,0
+WEF25989.1,pyrethroid_hydrolase,unrelated,DNA mismatch repair protein MutT [Paracoccus qomolangmaensis],223,0,,0
+WEF25693.1,pyrethroid_hydrolase,unrelated,endonuclease/exonuclease/phosphatase family protein [Paracoccus qomolangmaensis],225,0,,0
