@@ -2,6 +2,23 @@
 
 **BIO380SP25 - Pesticide Bioremediating Bacteria Research Project**
 
+> **February 2026 snapshot. Do not cite the results below.** The maintained pipeline, with corrected
+> results, is [TECAN-Growth-Curve-Analysis-Pipeline](https://github.com/dbold23/TECAN-Growth-Curve-Analysis-Pipeline).
+> The numbers in this file are kept as they were written. These ones do not hold up:
+>
+> - **Ki (inhibition constants) are not measured.** The optimiser starts Ki at 10, and 20 of the 22 fitted
+>   Ki values are still within 5% of 10 (`../results/tables/Haldane_Analysis/haldane_comparison.csv`). The
+>   corrected fit identifies Ki for 0 of 22 strains, so there is no ranking of pesticides by inhibition.
+> - **"Haldane preferred" (16/21 here, 17/22 in the committed table) is not a fair comparison.** Gompertz was
+>   fitted to the truncated curve and scored on the full one; Haldane was fitted to the full one. With
+>   Gompertz refitted on the same data the count is 7 of 22.
+> - **The 99.6% synthetic accuracy is not a held-out or rule-based score.** That run used the ML classifier,
+>   whose final model was trained on the same 480 curves. The last run committed before the classifier existed scored 89.8%
+>   (`validation_latest/validation_report.json` at commit `d6abdf9`).
+> - **The good/bad counts are out of date.** The committed table has 48 good and 44 bad of 92, not 44 and 48
+>   (and not 57 good). The 91.3% manual audit was done on 23 February against older verdicts, and 15 of the
+>   92 have changed since.
+
 This folder is **self-contained** with all scripts and raw data needed to reproduce the analysis.
 
 ---
@@ -21,7 +38,7 @@ make core-pipeline          # Skip advanced (GP/Ensemble)
 make dry-run                # Preview what would run
 make step-2                 # Run specific step
 
-# Results will be in OUTPUT/
+# Results will be in ../results/tables/
 ```
 
 ---
@@ -87,10 +104,10 @@ Parameters:
 #### Usage
 ```bash
 # Basic usage (fit-based classification + adaptive truncation)
-python 01_growth_curve_analysis.py DATA/<GROUP_FOLDER> -o OUTPUT/<GROUP>_Final --adaptive
+python 01_growth_curve_analysis.py ../data/raw/<GROUP_FOLDER> -o ../results/tables/<GROUP>_Results --adaptive
 
 # Example
-python 01_growth_curve_analysis.py "DATA/Group 2/Group_2_DATA" -o "OUTPUT/Group2_Final" --adaptive
+python 01_growth_curve_analysis.py "../data/raw/Group 2/Group_2_DATA" -o ../results/tables/Group2_Results --adaptive
 ```
 
 #### Key Options
@@ -106,7 +123,7 @@ python 01_growth_curve_analysis.py "DATA/Group 2/Group_2_DATA" -o "OUTPUT/Group2
 
 #### Output Files
 ```
-OUTPUT/Group_Final/
+results/tables/Group{1-4}_Results/
 ├── processing_results.csv      # All results in tabular format
 ├── classification_summary.png  # Overview visualization
 └── plots/                      # Individual strain plots
@@ -135,9 +152,9 @@ python 02_preprocess_raw_plate_data.py <DATA_FILE> <KEY_FILE> -o <OUTPUT_DIR>
 
 # Example for Group 1
 python 02_preprocess_raw_plate_data.py \
-    "DATA/Group1/GrowthRate_ Group1_Values.csv" \
-    "DATA/Group1/GROUP1_KEY_V2.csv" \
-    -o "DATA/Group1/Group_1_DATA"
+    "../data/raw/Group1/GrowthRate_ Group1_Values.csv" \
+    "../data/raw/Group1/GROUP1_KEY_V2.csv" \
+    -o "../data/raw/Group1/Group_1_DATA"
 ```
 
 ---
@@ -156,7 +173,7 @@ python run_full_pipeline.py --step 2   # Run a specific step
 
 > **Note:** `run_full_pipeline.py` is now the recommended way to run the pipeline. `run_all_groups.sh` is retained as the legacy batch script.
 
-Runs the Gompertz analysis pipeline for all groups automatically.
+Runs steps 0, 2 and 3 of `run_full_pipeline.py` for all groups.
 
 ```bash
 ./run_all_groups.sh
@@ -165,7 +182,7 @@ Runs the Gompertz analysis pipeline for all groups automatically.
 This will:
 1. Preprocess Group 1 raw data
 2. Run Gompertz analysis on all groups
-3. Combine results into `OUTPUT/all_groups_results.csv`
+3. Combine results into `results/tables/all_groups_results.csv`
 
 ---
 
@@ -276,7 +293,7 @@ make core-pipeline         # Core steps only (skip GP/Ensemble)
 make dry-run               # Preview pipeline steps
 make step-0 through step-9 # Run individual steps
 make install               # Install Python dependencies
-make test                  # Run full test suite (118 tests)
+make test                  # Run full test suite
 make train-classifier      # Train ML classifier
 make run-advanced          # Advanced fitting (GP + Bootstrap + Ensemble)
 make run-compare-bad       # Compare methods + rescue bad strains

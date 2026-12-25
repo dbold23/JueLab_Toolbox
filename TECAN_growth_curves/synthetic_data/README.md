@@ -18,7 +18,7 @@ This module generates realistic synthetic OD600 growth curves covering every pos
 ## Installation
 
 ```bash
-cd TECAN/SYNTHETIC_DATA_GENERATOR
+cd TECAN_growth_curves/synthetic_data
 pip install -r requirements.txt
 ```
 
@@ -37,27 +37,27 @@ pip install -r requirements.txt
 
 ```bash
 # Generate ~400 curves covering all scenarios
-python scripts/generate_comprehensive.py --output-dir output/full_test
+python scripts/generate_comprehensive.py --output output/full_test
 
 # Quick test with fewer curves
-python scripts/generate_comprehensive.py --n-per-scenario 5 --output-dir output/quick_test
+python scripts/generate_comprehensive.py --n-per-scenario 5 --output output/quick_test
 ```
 
 ### 2. Visualize Real Data Parameters
 
 ```bash
 # Extract parameter distributions from real experimental data
-python scripts/visualize_real_data.py --results ../OUTPUT/all_groups_results.csv
+python scripts/visualize_real_data.py --results ../results/tables/all_groups_results.csv
 ```
 
 ### 3. Generate Custom Synthetic Data
 
 ```bash
 # Generate specific number of curves
-python scripts/generate_synthetic.py --n-curves 100 --model gompertz --output-dir output/custom
+python scripts/generate_synthetic.py --A 1.5 --mu 0.2 --lambda 3.0 --n-curves 100 --model gompertz --output output/custom
 
 # Generate with specific noise level
-python scripts/generate_synthetic.py --n-curves 50 --noise-level high
+python scripts/generate_synthetic.py --A 1.5 --mu 0.2 --lambda 3.0 --n-curves 50 --noise high
 ```
 
 ### 4. Validate Pipeline
@@ -65,15 +65,16 @@ python scripts/generate_synthetic.py --n-curves 50 --noise-level high
 ```bash
 # Run validation after processing synthetic data through pipeline
 python scripts/validate_pipeline.py \
-    --synthetic-dir output/full_test/DATA \
-    --ground-truth output/full_test/ground_truth.csv \
+    --synthetic-dir output/full_test/test_data/DATA \
+    --pipeline-script ../scripts/01_growth_curve_analysis.py \
+    --ground-truth output/full_test/test_data/ground_truth.csv \
     --report-dir validation_report
 ```
 
 ## Project Structure
 
 ```
-SYNTHETIC_DATA_GENERATOR/
+synthetic_data/
 ├── README.md
 ├── requirements.txt
 ├── config/
@@ -246,7 +247,7 @@ The validation framework computes:
 ```python
 from src.parameter_extractor import ParameterExtractor
 
-extractor = ParameterExtractor('../OUTPUT/all_groups_results.csv')
+extractor = ParameterExtractor('../results/tables/all_groups_results.csv')
 params = extractor.extract_parameter_stats()
 extractor.save_to_yaml('config/extracted_params.yaml')
 ```
@@ -319,13 +320,13 @@ Edit `config/default_config.yaml` to customize:
 
 ### Common Issues
 
-1. **Import errors**: Ensure you're running from the `SYNTHETIC_DATA_GENERATOR` directory
+1. **Import errors**: Ensure you're running from the `synthetic_data` directory
 2. **Missing dependencies**: Run `pip install -r requirements.txt`
 3. **Path issues**: Use absolute paths or run scripts from the project root
 
 ### Getting Help
 
-Check the analysis pipeline documentation in `TECAN/ANALYSIS_SCRIPTS/README.md` for pipeline-specific questions.
+Check the analysis pipeline documentation in `../scripts/README.md` for pipeline-specific questions.
 
 ## License
 

@@ -2,6 +2,23 @@
 
 ## BIO380SP25 — Pesticide Bioremediating Bacteria Research Project
 
+> **February 2026 snapshot. Do not cite the results below.** The maintained pipeline, with corrected
+> results, is [TECAN-Growth-Curve-Analysis-Pipeline](https://github.com/dbold23/TECAN-Growth-Curve-Analysis-Pipeline).
+> The numbers in this file are kept as they were written. These ones do not hold up:
+>
+> - **Ki (inhibition constants) are not measured.** The optimiser starts Ki at 10, and 20 of the 22 fitted
+>   Ki values are still within 5% of 10 (`results/tables/Haldane_Analysis/haldane_comparison.csv`). The
+>   corrected fit identifies Ki for 0 of 22 strains, so there is no ranking of pesticides by inhibition.
+> - **"Haldane preferred" (16/21 here, 17/22 in the committed table) is not a fair comparison.** Gompertz was
+>   fitted to the truncated curve and scored on the full one; Haldane was fitted to the full one. With
+>   Gompertz refitted on the same data the count is 7 of 22.
+> - **The 99.6% synthetic accuracy is not a held-out or rule-based score.** That run used the ML classifier,
+>   whose final model was trained on the same 480 curves. The last run committed before the classifier existed scored 89.8%
+>   (`validation_latest/validation_report.json` at commit `d6abdf9`).
+> - **The good/bad counts are out of date.** The committed table has 48 good and 44 bad of 92, not 44 and 48
+>   (and not 57 good). The 91.3% manual audit was done on 23 February against older verdicts, and 15 of the
+>   92 have changed since.
+
 ---
 
 ## Table of Contents
@@ -1529,11 +1546,11 @@ python scripts/run_full_pipeline.py --steps 2,3  # Run specific steps only
 
 ```bash
 make install              # Install all Python dependencies
-make run-pipeline         # Run Steps 0-3: preprocess → truncate → fit → classify → combine
-make run-haldane          # Run Step 4: Haldane substrate inhibition analysis
+make core-pipeline        # Run everything except the advanced steps (5 and 7)
+make step-4               # Run Step 4: Haldane substrate inhibition analysis
 make run-advanced         # Run Step 5: GP + Bootstrap + Bayesian + Ensemble
-make run-all              # Run everything (Steps 0-9)
-make test                 # Run pytest test suite (118 tests)
+make full-pipeline        # Run everything (Steps 0-9)
+make test                 # Run pytest test suite
 make validate             # Interactive curve auditor
 ```
 
@@ -1550,9 +1567,9 @@ make validate-truncation  # Launch interactive truncation method validator
 ```bash
 make run-advanced-gp          # GP truncation only
 make run-advanced-bootstrap   # Bootstrap CIs only
-make run-advanced-gompertz    # Bayesian Gompertz only
-make run-advanced-haldane     # Bayesian Haldane only
 make run-advanced-ensemble    # Ensemble truncation only
+python scripts/06_advanced_fitting.py --gompertz-only   # Bayesian Gompertz only
+python scripts/06_advanced_fitting.py --haldane-only    # Bayesian Haldane only
 ```
 
 **Individual scripts:**
@@ -1560,7 +1577,7 @@ make run-advanced-ensemble    # Ensemble truncation only
 ```bash
 # Step 0: Preprocess raw plate data (Group 1 example)
 python scripts/02_preprocess_raw_plate_data.py \
-    data/raw/Group1/GrowthRate_Group1_Values.csv \
+    "data/raw/Group1/GrowthRate_ Group1_Values.csv" \
     data/raw/Group1/GROUP1_KEY_V2.csv \
     -o data/raw/Group1/Group_1_DATA
 
@@ -1578,9 +1595,7 @@ python scripts/05_haldane_analysis.py \
 
 # Step 5: Advanced methods
 python scripts/06_advanced_fitting.py \
-    --gompertz-only    # Skip Haldane Bayesian (faster)
-    --chains 2         # Reduce chains for testing
-    --draws 500        # Reduce draws for testing
+    --gompertz-only --chains 2 --draws 500   # Skip Bayesian Haldane, short test run
 
 # Batch processing (all 4 groups)
 bash scripts/run_all_groups.sh
@@ -1605,11 +1620,13 @@ python scripts/08_validate_truncation.py --comparison-csv path/to/method_compari
 ```bash
 # Generate comprehensive test suite (480 curves)
 python synthetic_data/scripts/generate_comprehensive.py \
-    --output-dir synthetic_data/output/comprehensive_test
+    --output synthetic_data/output/comprehensive_test
 
 # Run pipeline on synthetic data and compare to ground truth
 python synthetic_data/scripts/validate_pipeline.py \
-    --test-dir synthetic_data/output/comprehensive_test
+    --synthetic-dir synthetic_data/output/comprehensive_test/test_data/DATA \
+    --ground-truth synthetic_data/output/comprehensive_test/test_data/ground_truth.csv \
+    --pipeline-script scripts/01_growth_curve_analysis.py
 ```
 
 ### 13.3 CI/CD
