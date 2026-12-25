@@ -66,6 +66,7 @@ python scripts/generate_synthetic.py --A 1.5 --mu 0.2 --lambda 3.0 --n-curves 50
 # Run validation after processing synthetic data through pipeline
 python scripts/validate_pipeline.py \
     --synthetic-dir output/full_test/test_data/DATA \
+    --pipeline-script ../scripts/01_growth_curve_analysis.py \
     --ground-truth output/full_test/test_data/ground_truth.csv \
     --report-dir validation_report
 ```
