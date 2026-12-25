@@ -49,6 +49,10 @@ class ScenarioConfig:
     # Special patterns
     pattern: Optional[str] = None  # 'flat', 'random_walk', 'diauxic', etc.
 
+    # Marks instrument-artifact scenarios. The generator does not read it yet,
+    # so these curves are generated without the drift or spike they describe.
+    instrument_noise: bool = False
+
     # Model to use for generation
     model: str = 'gompertz'
 

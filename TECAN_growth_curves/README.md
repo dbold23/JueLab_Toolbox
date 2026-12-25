@@ -2,6 +2,23 @@
 
 **BIO380SP25 — Pesticide Bioremediating Bacteria**
 
+> **February 2026 snapshot. Do not cite the results below.** The maintained pipeline, with corrected
+> results, is [TECAN-Growth-Curve-Analysis-Pipeline](https://github.com/dbold23/TECAN-Growth-Curve-Analysis-Pipeline).
+> The numbers in this file are kept as they were written. These ones do not hold up:
+>
+> - **Ki (inhibition constants) are not measured.** The optimiser starts Ki at 10, and 20 of the 22 fitted
+>   Ki values are still within 5% of 10 (`results/tables/Haldane_Analysis/haldane_comparison.csv`). The
+>   corrected fit identifies Ki for 0 of 22 strains, so there is no ranking of pesticides by inhibition.
+> - **"Haldane preferred" (16/21 here, 17/22 in the committed table) is not a fair comparison.** Gompertz was
+>   fitted to the truncated curve and scored on the full one; Haldane was fitted to the full one. With
+>   Gompertz refitted on the same data the count is 7 of 22.
+> - **The 99.6% synthetic accuracy is not a held-out or rule-based score.** That run used the ML classifier,
+>   whose final model was trained on the same 480 curves. The last run committed before the classifier existed scored 89.8%
+>   (`validation_latest/validation_report.json` at commit `d6abdf9`).
+> - **The good/bad counts are out of date.** The committed table has 48 good and 44 bad of 92, not 44 and 48
+>   (and not 57 good). The 91.3% manual audit was done on 23 February against older verdicts, and 15 of the
+>   92 have changed since.
+
 Automated pipeline for fitting growth models to TECAN plate reader data, classifying curve quality with ML-assisted classification, quantifying pesticide substrate inhibition via Haldane kinetics, performing advanced Bayesian and GP-based statistical analysis, and comparing truncation methods to rescue misclassified strains.
 
 ## Quick Start
@@ -157,7 +174,7 @@ TECAN_growth_curves/
 ├── models/                              # Trained ML classifiers (joblib, gitignored)
 │   └── feature_config.json              # Feature names + training metrics (committed)
 ├── synthetic_data/                      # 480-curve validation suite
-├── tests/                               # pytest suite (118 tests)
+├── tests/                               # pytest suite
 ├── Makefile                             # make install / test / full-pipeline (20+ targets)
 └── .github/workflows/test.yml           # CI (Python 3.10-3.12)
 ```
